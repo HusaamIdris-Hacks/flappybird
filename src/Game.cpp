@@ -4,6 +4,14 @@
 
 namespace {
 
+/**
+ * @brief Draws a string horizontally centered in the window.
+ * @param text Null-terminated text to draw.
+ * @param fontSize Point size passed to MeasureText and DrawText.
+ * @param y Vertical pixel position of the text baseline.
+ * @param color Raylib color used for the text.
+ * @param screenWidth Window width used to compute the centered x position.
+ */
 void drawCentered(const char* text, int fontSize, int y, Color color, int screenWidth) {
     const int width = MeasureText(text, fontSize);
     DrawText(text, (screenWidth - width) / 2, y, fontSize, color);
@@ -11,10 +19,16 @@ void drawCentered(const char* text, int fontSize, int y, Color color, int screen
 
 }  // namespace
 
+/**
+ * @brief Constructs a game with the bird centered on the left half of the screen.
+ */
 Game::Game()
     : bird_(kScreenWidth * 0.25f, static_cast<float>(kScreenHeight) * 0.5f)
     , rng_(std::random_device{}()) {}
 
+/**
+ * @brief Opens the window and runs the update/draw loop until the window closes.
+ */
 void Game::run() {
     InitWindow(kScreenWidth, kScreenHeight, "Flappy Bird");
     SetTargetFPS(60);
@@ -30,6 +44,10 @@ void Game::run() {
     CloseWindow();
 }
 
+/**
+ * @brief Advances the match by one frame according to the current game state.
+ * @param dt Elapsed time since the previous frame, in seconds.
+ */
 void Game::update(float dt) {
     switch (state_) {
         case State::Ready:
@@ -51,6 +69,10 @@ void Game::update(float dt) {
     }
 }
 
+/**
+ * @brief Handles flapping, physics, pipe spawn/scroll, collisions, and scoring.
+ * @param dt Elapsed time since the previous frame, in seconds.
+ */
 void Game::updatePlaying(float dt) {
     if (IsKeyPressed(KEY_SPACE)) {
         bird_.jump();
@@ -94,6 +116,9 @@ void Game::updatePlaying(float dt) {
     });
 }
 
+/**
+ * @brief Renders the sky, pipes, bird, score, and state-specific prompts.
+ */
 void Game::draw() const {
     ClearBackground(SKYBLUE);
 
@@ -113,6 +138,9 @@ void Game::draw() const {
     }
 }
 
+/**
+ * @brief Clears pipes and score, then returns the match to the Ready state.
+ */
 void Game::reset() {
     bird_.reset(static_cast<float>(kScreenHeight) * 0.5f);
     state_ = State::Ready;
