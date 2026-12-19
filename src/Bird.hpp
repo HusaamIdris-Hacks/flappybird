@@ -14,6 +14,8 @@ public:
 
     void draw() const;
 
+    // Updates gravity and flap strength; takes effect on the next update/jump.
+    void setPhysics(float gravity, float jumpStrength);
     [[nodiscard]] float x() const;
     [[nodiscard]] bool collidesWith(Rectangle obstacle) const;
 
@@ -24,6 +26,8 @@ private:
 
     float x_;
     float y_;
+    float gravity_ = kGravity;
+    float jumpStrength_ = kJumpStrength;
     float velocity_ = 0.0f;
     float radius_ = kRadius;
 };

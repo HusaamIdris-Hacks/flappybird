@@ -7,18 +7,22 @@
  * @param x Left edge of the pipe pair.
  * @param gapY Vertical center of the opening between the top and bottom pipes.
  * @param screenHeight Height of the play area, used when building collision boxes.
+ * @param speed Horizontal scroll speed in pixels per second, fixed for this pipe's lifetime.
+ * @param gap Height of the opening in pixels, fixed for this pipe's lifetime.
  */
-Pipe::Pipe(float x, float gapY, float screenHeight)
+Pipe::Pipe(float x, float gapY, float screenHeight, float speed, float gap)
     : x_(x)
     , gapY_(gapY)
-    , screenHeight_(screenHeight) {}
+    , screenHeight_(screenHeight)
+    , speed_(speed)
+    , gap_(gap) {}
 
 /**
  * @brief Scrolls the pipe leftward by one frame of motion.
  * @param dt Elapsed time since the previous frame, in seconds.
  */
 void Pipe::update(float dt) {
-    x_ -= kSpeed * dt;
+    x_ -= speed_ * dt;
 }
 
 /**
@@ -59,13 +63,13 @@ void Pipe::draw() const {
         static_cast<int>(x_),
         0,
         static_cast<int>(kWidth),
-        static_cast<int>(gapY_ - kGap / 2.0f),
+        static_cast<int>(gapY_ - gap_ / 2.0f),
         GREEN);
     DrawRectangle(
         static_cast<int>(x_),
-        static_cast<int>(gapY_ + kGap / 2.0f),
+        static_cast<int>(gapY_ + gap_ / 2.0f),
         static_cast<int>(kWidth),
-        static_cast<int>(screenHeight_ - gapY_ - kGap / 2.0f),
+        static_cast<int>(screenHeight_ - gapY_ - gap_ / 2.0f),
         GREEN);
 }
 
@@ -73,12 +77,13 @@ void Pipe::draw() const {
  * @brief Picks a random gap center that keeps both pipe ends on-screen.
  * @param rng Random engine used to sample the gap position.
  * @param screenHeight Height of the play area that bounds the sample range.
+ * @param gap Height of the opening the pipe will be built with.
  * @return A vertical gap-center coordinate within the safe margin.
  */
-float Pipe::randomGapY(std::mt19937& rng, float screenHeight) {
+float Pipe::randomGapY(std::mt19937& rng, float screenHeight, float gap) {
     std::uniform_real_distribution<float> dist(
-        kGap * 0.5f + kGapMargin,
-        screenHeight - kGap * 0.5f - kGapMargin);
+        gap * 0.5f + kGapMargin,
+        screenHeight - gap * 0.5f - kGapMargin);
     return dist(rng);
 }
 
@@ -91,7 +96,7 @@ Rectangle Pipe::topRect() const {
         x_,
         0.0f,
         kWidth,
-        gapY_ - kGap * 0.5f,
+        gapY_ - gap_ * 0.5f,
     };
 }
 
@@ -102,8 +107,8 @@ Rectangle Pipe::topRect() const {
 Rectangle Pipe::bottomRect() const {
     return Rectangle{
         x_,
-        gapY_ + kGap * 0.5f,
+        gapY_ + gap_ * 0.5f,
         kWidth,
-        screenHeight_ - (gapY_ + kGap * 0.5f),
+        screenHeight_ - (gapY_ + gap_ * 0.5f),
     };
 }

@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/flappy_bird.dir/src/Bird.cpp.o"
   "CMakeFiles/flappy_bird.dir/src/Bird.cpp.o.d"
+  "CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.o"
+  "CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.o.d"
   "CMakeFiles/flappy_bird.dir/src/Game.cpp.o"
   "CMakeFiles/flappy_bird.dir/src/Game.cpp.o.d"
   "CMakeFiles/flappy_bird.dir/src/Pipe.cpp.o"

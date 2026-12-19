@@ -24,7 +24,9 @@ void drawCentered(const char* text, int fontSize, int y, Color color, int screen
  */
 Game::Game()
     : bird_(kScreenWidth * 0.25f, static_cast<float>(kScreenHeight) * 0.5f)
-    , rng_(std::random_device{}()) {}
+    , rng_(std::random_device{}()) {
+    applyDifficulty();
+}
 
 /**
  * @brief Opens the window and runs the update/draw loop until the window closes.
@@ -85,12 +87,15 @@ void Game::updatePlaying(float dt) {
 
     // Pipe spawning
     spawnTimer_ += dt;
-    if (spawnTimer_ >= kSpawnInterval) {
+    if (spawnTimer_ >= difficulty_.spawnInterval) {
         spawnTimer_ = 0.0f;
+        const auto screenHeight = static_cast<float>(kScreenHeight);
         pipes_.emplace_back(
             static_cast<float>(kScreenWidth),
-            Pipe::randomGapY(rng_, static_cast<float>(kScreenHeight)),
-            static_cast<float>(kScreenHeight));
+            Pipe::randomGapY(rng_, screenHeight, difficulty_.pipeGap),
+            screenHeight,
+            difficulty_.pipeSpeed,
+            difficulty_.pipeGap);
     }
 
     // Pipe movement
@@ -107,6 +112,7 @@ void Game::updatePlaying(float dt) {
 
         if (pipe.markCleared(bird_)) {
             ++score_;
+            applyDifficulty();
         }
     }
 
@@ -147,4 +153,17 @@ void Game::reset() {
     score_ = 0;
     pipes_.clear();
     spawnTimer_ = 0.0f;
+    applyDifficulty();
 }
+
+/**
+ * @brief Recomputes difficulty from the current score and applies it to the bird.
+ *
+ * Pipes read difficulty_ when they spawn, so pipes already on screen keep the
+ * speed and gap they were created with.
+ */
+void Game::applyDifficulty() {
+    difficulty_ = Difficulty::scaledForScore(score_);
+    bird_.setPhysics(difficulty_.gravity, difficulty_.jumpStrength);
+}
+ 

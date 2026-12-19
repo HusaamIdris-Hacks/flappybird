@@ -13,7 +13,7 @@ Bird::Bird(float x, float y)
  * @brief Applies an upward impulse so the bird flaps.
  */
 void Bird::jump() {
-    velocity_ = kJumpStrength;
+    velocity_ = jumpStrength_;
 }
 
 /**
@@ -23,7 +23,7 @@ void Bird::jump() {
  * @return True if the bird hit the floor this frame; otherwise false.
  */
 bool Bird::update(float dt, float screenHeight) {
-    velocity_ += kGravity * dt;
+    velocity_ += gravity_ * dt;
     y_ += velocity_ * dt;
 
     // Ceiling clamp
@@ -74,4 +74,14 @@ float Bird::x() const {
  */
 bool Bird::collidesWith(Rectangle obstacle) const {
     return CheckCollisionCircleRec(Vector2{x_, y_}, radius_, obstacle);
+}
+
+/**
+ * @brief Sets the bird's physics parameters.
+ * @param gravity Downward acceleration applied to the bird.
+ * @param jumpStrength Upward velocity set on a flap (negative = up).
+ */
+void Bird::setPhysics(float gravity, float jumpStrength) {
+    gravity_ = gravity;
+    jumpStrength_ = jumpStrength;
 }

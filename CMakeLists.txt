@@ -8,6 +8,7 @@ add_executable(flappy_bird
     src/Game.cpp
     src/Bird.cpp
     src/Pipe.cpp
+    src/Difficulty.cpp
 )
 
 target_compile_features(flappy_bird PRIVATE cxx_std_20)

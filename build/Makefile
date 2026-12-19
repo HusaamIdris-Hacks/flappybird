@@ -161,6 +161,30 @@ src/Bird.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Bird.cpp.s
 .PHONY : src/Bird.cpp.s
 
+src/Difficulty.o: src/Difficulty.cpp.o
+.PHONY : src/Difficulty.o
+
+# target to build an object file
+src/Difficulty.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.o
+.PHONY : src/Difficulty.cpp.o
+
+src/Difficulty.i: src/Difficulty.cpp.i
+.PHONY : src/Difficulty.i
+
+# target to preprocess a source file
+src/Difficulty.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.i
+.PHONY : src/Difficulty.cpp.i
+
+src/Difficulty.s: src/Difficulty.cpp.s
+.PHONY : src/Difficulty.s
+
+# target to generate assembly for a file
+src/Difficulty.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.s
+.PHONY : src/Difficulty.cpp.s
+
 src/Game.o: src/Game.cpp.o
 .PHONY : src/Game.o
 
@@ -245,6 +269,9 @@ help:
 	@echo "... src/Bird.o"
 	@echo "... src/Bird.i"
 	@echo "... src/Bird.s"
+	@echo "... src/Difficulty.o"
+	@echo "... src/Difficulty.i"
+	@echo "... src/Difficulty.s"
 	@echo "... src/Game.o"
 	@echo "... src/Game.i"
 	@echo "... src/Game.s"

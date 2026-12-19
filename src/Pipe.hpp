@@ -9,7 +9,7 @@ class Bird;
 // One pipe pair. Owns its gap, scroll position, and whether it has been scored.
 class Pipe {
 public:
-    Pipe(float x, float gapY, float screenHeight);
+    Pipe(float x, float gapY, float screenHeight, float speed, float gap);
 
     void update(float dt);
     [[nodiscard]] bool isOffScreen() const;
@@ -18,19 +18,19 @@ public:
     bool markCleared(const Bird& bird);
     void draw() const;
 
-    static float randomGapY(std::mt19937& rng, float screenHeight);
+    static float randomGapY(std::mt19937& rng, float screenHeight, float gap);
 
 private:
     [[nodiscard]] Rectangle topRect() const;
     [[nodiscard]] Rectangle bottomRect() const;
 
     static constexpr float kWidth = 65.0f;
-    static constexpr float kGap = 160.0f;
-    static constexpr float kSpeed = 225.0f;
     static constexpr float kGapMargin = 50.0f;
 
     float x_;
     float gapY_;
     float screenHeight_;
     bool passed_ = false;
+    float speed_;
+    float gap_;
 };

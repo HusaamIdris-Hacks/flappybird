@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Bird.hpp"
+#include "Difficulty.hpp"
 #include "Pipe.hpp"
 
 #include <random>
@@ -24,10 +25,11 @@ private:
     void updatePlaying(float dt);
     void draw() const;
     void reset();
+    // Recomputes difficulty from the current score and pushes it to the bird.
+    void applyDifficulty();
 
     static constexpr int kScreenWidth = 800;
     static constexpr int kScreenHeight = 600;
-    static constexpr float kSpawnInterval = 1.5f;
 
     Bird bird_;
     std::vector<Pipe> pipes_;
@@ -35,4 +37,5 @@ private:
     int score_ = 0;
     float spawnTimer_ = 0.0f;
     std::mt19937 rng_;
+    Difficulty difficulty_{};
 };
