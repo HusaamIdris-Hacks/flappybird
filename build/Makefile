@@ -137,6 +137,30 @@ test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
 
+src/Background.o: src/Background.cpp.o
+.PHONY : src/Background.o
+
+# target to build an object file
+src/Background.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Background.cpp.o
+.PHONY : src/Background.cpp.o
+
+src/Background.i: src/Background.cpp.i
+.PHONY : src/Background.i
+
+# target to preprocess a source file
+src/Background.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Background.cpp.i
+.PHONY : src/Background.cpp.i
+
+src/Background.s: src/Background.cpp.s
+.PHONY : src/Background.s
+
+# target to generate assembly for a file
+src/Background.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Background.cpp.s
+.PHONY : src/Background.cpp.s
+
 src/Bird.o: src/Bird.cpp.o
 .PHONY : src/Bird.o
 
@@ -160,6 +184,30 @@ src/Bird.s: src/Bird.cpp.s
 src/Bird.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Bird.cpp.s
 .PHONY : src/Bird.cpp.s
+
+src/Character.o: src/Character.cpp.o
+.PHONY : src/Character.o
+
+# target to build an object file
+src/Character.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Character.cpp.o
+.PHONY : src/Character.cpp.o
+
+src/Character.i: src/Character.cpp.i
+.PHONY : src/Character.i
+
+# target to preprocess a source file
+src/Character.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Character.cpp.i
+.PHONY : src/Character.cpp.i
+
+src/Character.s: src/Character.cpp.s
+.PHONY : src/Character.s
+
+# target to generate assembly for a file
+src/Character.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flappy_bird.dir/build.make CMakeFiles/flappy_bird.dir/src/Character.cpp.s
+.PHONY : src/Character.cpp.s
 
 src/Difficulty.o: src/Difficulty.cpp.o
 .PHONY : src/Difficulty.o
@@ -266,9 +314,15 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... flappy_bird"
+	@echo "... src/Background.o"
+	@echo "... src/Background.i"
+	@echo "... src/Background.s"
 	@echo "... src/Bird.o"
 	@echo "... src/Bird.i"
 	@echo "... src/Bird.s"
+	@echo "... src/Character.o"
+	@echo "... src/Character.i"
+	@echo "... src/Character.s"
 	@echo "... src/Difficulty.o"
 	@echo "... src/Difficulty.i"
 	@echo "... src/Difficulty.s"

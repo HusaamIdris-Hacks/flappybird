@@ -9,6 +9,8 @@ add_executable(flappy_bird
     src/Bird.cpp
     src/Pipe.cpp
     src/Difficulty.cpp
+    src/Background.cpp
+    src/Character.cpp
 )
 
 target_compile_features(flappy_bird PRIVATE cxx_std_20)

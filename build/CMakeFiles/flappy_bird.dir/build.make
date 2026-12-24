@@ -142,13 +142,43 @@ CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/husaamidris/flappybird/flappybird/src/Difficulty.cpp -o CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.s
 
+CMakeFiles/flappy_bird.dir/src/Background.cpp.o: CMakeFiles/flappy_bird.dir/flags.make
+CMakeFiles/flappy_bird.dir/src/Background.cpp.o: /Users/husaamidris/flappybird/flappybird/src/Background.cpp
+CMakeFiles/flappy_bird.dir/src/Background.cpp.o: CMakeFiles/flappy_bird.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/husaamidris/flappybird/flappybird/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/flappy_bird.dir/src/Background.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/flappy_bird.dir/src/Background.cpp.o -MF CMakeFiles/flappy_bird.dir/src/Background.cpp.o.d -o CMakeFiles/flappy_bird.dir/src/Background.cpp.o -c /Users/husaamidris/flappybird/flappybird/src/Background.cpp
+
+CMakeFiles/flappy_bird.dir/src/Background.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/flappy_bird.dir/src/Background.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/husaamidris/flappybird/flappybird/src/Background.cpp > CMakeFiles/flappy_bird.dir/src/Background.cpp.i
+
+CMakeFiles/flappy_bird.dir/src/Background.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/flappy_bird.dir/src/Background.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/husaamidris/flappybird/flappybird/src/Background.cpp -o CMakeFiles/flappy_bird.dir/src/Background.cpp.s
+
+CMakeFiles/flappy_bird.dir/src/Character.cpp.o: CMakeFiles/flappy_bird.dir/flags.make
+CMakeFiles/flappy_bird.dir/src/Character.cpp.o: /Users/husaamidris/flappybird/flappybird/src/Character.cpp
+CMakeFiles/flappy_bird.dir/src/Character.cpp.o: CMakeFiles/flappy_bird.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/husaamidris/flappybird/flappybird/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/flappy_bird.dir/src/Character.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/flappy_bird.dir/src/Character.cpp.o -MF CMakeFiles/flappy_bird.dir/src/Character.cpp.o.d -o CMakeFiles/flappy_bird.dir/src/Character.cpp.o -c /Users/husaamidris/flappybird/flappybird/src/Character.cpp
+
+CMakeFiles/flappy_bird.dir/src/Character.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/flappy_bird.dir/src/Character.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/husaamidris/flappybird/flappybird/src/Character.cpp > CMakeFiles/flappy_bird.dir/src/Character.cpp.i
+
+CMakeFiles/flappy_bird.dir/src/Character.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/flappy_bird.dir/src/Character.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/husaamidris/flappybird/flappybird/src/Character.cpp -o CMakeFiles/flappy_bird.dir/src/Character.cpp.s
+
 # Object files for target flappy_bird
 flappy_bird_OBJECTS = \
 "CMakeFiles/flappy_bird.dir/src/main.cpp.o" \
 "CMakeFiles/flappy_bird.dir/src/Game.cpp.o" \
 "CMakeFiles/flappy_bird.dir/src/Bird.cpp.o" \
 "CMakeFiles/flappy_bird.dir/src/Pipe.cpp.o" \
-"CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.o"
+"CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.o" \
+"CMakeFiles/flappy_bird.dir/src/Background.cpp.o" \
+"CMakeFiles/flappy_bird.dir/src/Character.cpp.o"
 
 # External object files for target flappy_bird
 flappy_bird_EXTERNAL_OBJECTS =
@@ -158,10 +188,12 @@ flappy_bird: CMakeFiles/flappy_bird.dir/src/Game.cpp.o
 flappy_bird: CMakeFiles/flappy_bird.dir/src/Bird.cpp.o
 flappy_bird: CMakeFiles/flappy_bird.dir/src/Pipe.cpp.o
 flappy_bird: CMakeFiles/flappy_bird.dir/src/Difficulty.cpp.o
+flappy_bird: CMakeFiles/flappy_bird.dir/src/Background.cpp.o
+flappy_bird: CMakeFiles/flappy_bird.dir/src/Character.cpp.o
 flappy_bird: CMakeFiles/flappy_bird.dir/build.make
 flappy_bird: /opt/homebrew/lib/libraylib.6.2.0.dylib
 flappy_bird: CMakeFiles/flappy_bird.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/husaamidris/flappybird/flappybird/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable flappy_bird"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/husaamidris/flappybird/flappybird/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable flappy_bird"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/flappy_bird.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
