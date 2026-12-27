@@ -1,3 +1,0 @@
-/Users/husaamidris/flappybird/flappybird/build/CMakeFiles/flappy_bird.dir
-/Users/husaamidris/flappybird/flappybird/build/CMakeFiles/edit_cache.dir
-/Users/husaamidris/flappybird/flappybird/build/CMakeFiles/rebuild_cache.dir
