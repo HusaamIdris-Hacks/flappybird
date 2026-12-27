@@ -1,6 +1,9 @@
 #include "Game.hpp"
 
+#include "HighScore.hpp"
 #include "raylib.h"
+
+#include <algorithm>
 
 namespace {
 
@@ -27,6 +30,7 @@ void drawCentered(const char* text, int fontSize, int y, Color color, int screen
 Game::Game()
     : bird_(kScreenWidth * 0.25f, static_cast<float>(kScreenHeight) * 0.5f)
     , previewBird_(kScreenWidth * 0.5f, 230.0f)
+    , highScore_(loadHighScore())
     , rng_(std::random_device{}()) {
     applyDifficulty();
     syncPreview();
@@ -38,6 +42,7 @@ Game::Game()
 void Game::run() {
     InitWindow(kScreenWidth, kScreenHeight, "Flappy Bird");
     SetTargetFPS(60);
+    sounds_.emplace();
 
     while (!WindowShouldClose()) {
         update(GetFrameTime());
@@ -47,6 +52,7 @@ void Game::run() {
         EndDrawing();
     }
 
+    sounds_.reset();  // Closes the audio device before the window goes away.
     CloseWindow();
 }
 
@@ -65,7 +71,7 @@ void Game::update(float dt) {
                 enterCustomize();
             } else if (IsKeyPressed(KEY_SPACE)) {
                 state_ = State::Playing;
-                bird_.jump();
+                flap();
             }
             break;
 
@@ -121,12 +127,12 @@ void Game::updateCustomize() {
  */
 void Game::updatePlaying(float dt) {
     if (IsKeyPressed(KEY_SPACE)) {
-        bird_.jump();
+        flap();
     }
 
     // Floor hit ends the round, but this frame still spawns and scrolls pipes.
     if (bird_.update(dt, static_cast<float>(kScreenHeight))) {
-        state_ = State::GameOver;
+        endRound();
     }
 
     // Pipe spawning
@@ -150,11 +156,12 @@ void Game::updatePlaying(float dt) {
     // Pipe collision + scoring
     for (auto& pipe : pipes_) {
         if (pipe.collidesWith(bird_)) {
-            state_ = State::GameOver;
+            endRound();
             break;
         }
 
-        if (pipe.markCleared(bird_)) {
+        // Skip scoring once the round has ended, so the saved high score matches the final score.
+        if (state_ == State::Playing && pipe.markCleared(bird_)) {
             ++score_;
             applyDifficulty();
         }
@@ -190,10 +197,17 @@ void Game::draw() const {
     const char* scoreText = TextFormat("%d", score_);
     drawCentered(scoreText, 48, 24, WHITE, kScreenWidth);
 
+    // The best score keeps pace with the current one once you pass it.
+    const char* bestText = TextFormat("Best: %d", std::max(highScore_, score_));
+    drawCentered(bestText, 20, 80, WHITE, kScreenWidth);
+
     if (state_ == State::Ready) {
         drawCentered("Press SPACE to Start", 32, kScreenHeight / 2 - 110, WHITE, kScreenWidth);
         drawCentered("Press C to Customize", 22, kScreenHeight / 2 - 65, WHITE, kScreenWidth);
     } else if (state_ == State::GameOver) {
+        if (newHighScore_) {
+            drawCentered("NEW HIGH SCORE!", 30, kScreenHeight / 2 - 100, GOLD, kScreenWidth);
+        }
         drawCentered("Game Over", 48, kScreenHeight / 2 - 50, RED, kScreenWidth);
         drawCentered("Press R or SPACE to Restart", 24, kScreenHeight / 2 + 10, WHITE, kScreenWidth);
         drawCentered("Press C to Customize", 24, kScreenHeight / 2 + 45, WHITE, kScreenWidth);
@@ -243,6 +257,7 @@ void Game::reset() {
     bird_.reset(static_cast<float>(kScreenHeight) * 0.5f);
     state_ = State::Ready;
     score_ = 0;
+    newHighScore_ = false;
     pipes_.clear();
     spawnTimer_ = 0.0f;
     background_.reset();
@@ -289,6 +304,42 @@ std::string Game::resolvedName() const {
         return std::string(characterAt(selectedCharacter_).name);
     }
     return nameInput_;
+}
+
+/**
+ * @brief Flaps the bird and plays the flap sound.
+ */
+void Game::flap() {
+    bird_.jump();
+    if (sounds_) {
+        sounds_->playFlap();
+    }
+}
+
+/**
+ * @brief Ends the round, plays the crash sound, and saves a new high score.
+ *
+ * Safe to call more than once in a frame (floor and pipe hit together); only the
+ * first call has any effect. The score is written only when it beats the old best,
+ * not on every death.
+ */
+void Game::endRound() {
+    if (state_ == State::GameOver) {
+        return;
+    }
+    state_ = State::GameOver;
+
+    if (sounds_) {
+        sounds_->playCrash();
+    }
+
+    if (score_ > highScore_) {
+        highScore_ = score_;
+        newHighScore_ = true;
+        if (!saveHighScore(highScore_)) {
+            TraceLog(LOG_WARNING, "Could not save the high score");
+        }
+    }
 }
 
 /**

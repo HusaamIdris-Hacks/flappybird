@@ -5,8 +5,10 @@
 #include "Character.hpp"
 #include "Difficulty.hpp"
 #include "Pipe.hpp"
+#include "SoundEffects.hpp"
 
 #include <cstddef>
+#include <optional>
 #include <random>
 #include <string>
 #include <vector>
@@ -42,6 +44,10 @@ private:
     [[nodiscard]] std::string resolvedName() const;
     // Recomputes difficulty from the current score and pushes it to the bird.
     void applyDifficulty();
+    // Flaps the bird and plays the flap sound.
+    void flap();
+    // Ends the round once: plays the crash sound and records a new high score.
+    void endRound();
 
     static constexpr int kScreenWidth = 800;
     static constexpr int kScreenHeight = 600;
@@ -53,10 +59,14 @@ private:
     std::vector<Pipe> pipes_;
     State state_ = State::Customize;
     int score_ = 0;
+    int highScore_ = 0;
+    bool newHighScore_ = false;
     float spawnTimer_ = 0.0f;
     std::mt19937 rng_;
     Difficulty difficulty_{};
     Background background_{static_cast<float>(kScreenWidth), static_cast<float>(kScreenHeight)};
     std::size_t selectedCharacter_ = 0;
     std::string nameInput_ = "Flappy";
+    // Created in run() because the audio device needs the window system to be up first.
+    std::optional<SoundEffects> sounds_;
 };
